@@ -1,0 +1,93 @@
+* {
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 8px;
+    background-position: left top;
+    background-size: cover;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+main>*{
+    height:200px;
+    opacity: 0.75;
+    padding: 8px;
+}
+
+header {
+    grid-area: header;
+    background-image: url("img/dandelion.jpg");
+}
+
+aside {
+    grid-area: aside;
+    background-image: url("img/dand3.jpg");
+}
+
+article {
+    grid-area: article;
+    background-image: url("img/dandy2.gif");
+}
+
+footer {
+    grid-area: footer;
+    background-image: url("img/dandy.gif");
+}
+
+nav {
+    grid-area: nav;
+    background-image: url("img/dand2.jpg");
+    text-align: initial;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+ol {
+    list-style: none;
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    background-color: rgba(27, 14, 207, 0.185);
+}
+
+main>*:hover {
+    opacity: 1.0;
+}
+
+li {
+    padding: 8px;
+}
+
+main {
+    text-align: right;
+    padding: 8px;
+    display: grid;
+    gap: 8px;
+    padding: 8px;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 
+    'header nav nav'
+    'aside footer article';
+}
+
+@media (orientation: portrait) {
+    main {
+        grid-template-areas:
+        'header'
+        'nav'
+        'aside'
+        'article'
+        'footer';
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+        grid-template-columns: 1fr;
+
+    }
+}
