@@ -1,0 +1,128 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Verdana, sans-serif;
+    color: beige;
+    font-size: 10pt;
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    background-color: black;
+    background-image: url("kepek/black.png");
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Rácsszerkezet */
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 8px auto;
+    background-color: rgb(211, 211, 211);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "nav"
+        "article"
+        "footer";
+}
+
+/* Fejléc */
+header {
+    grid-area: header;
+    background-image: url("kepek/game.jpg");
+    background-size: cover;
+    height: 300px;
+}
+
+/* Navigáció */
+nav {
+    grid-area: nav;
+    background-color: #2b2b2b;
+    border-bottom: 4px solid #a9a9a9;
+}
+
+nav ul {
+    display: flex;
+}
+
+nav li {
+    list-style-type: none;
+    border-right: 1px solid #a9a9a9;
+}
+
+nav li:hover,
+nav li.aktiv {
+    background-color: #ff8000;
+}
+
+nav a {
+    display: block;
+    padding: 12px 14px;
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 11pt;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Tartalom: a világos háttér miatt sötét betűk */
+article {
+    grid-area: article;
+    padding: 25px 10px 10px;
+    overflow: hidden;
+}
+
+article,
+article * {
+    color: black;
+}
+
+article h2 {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+article p {
+    text-align: justify;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+article img {
+    float: right;
+    width: 30%;
+    margin: 0 0 10px 15px;
+    padding: 5px;
+    border: 1px solid #c0c0c0;
+}
+
+article ul {
+    list-style-type: square;
+    padding-left: 35px;
+}
+
+/* Lábléc */
+footer {
+    grid-area: footer;
+    background-color: orange;
+    color: black;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 11pt;
+}
+
+/* Reszponzív: 700px alatt egymás alatt, a menüpontok is */
+@media (max-width: 700px) {
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav li {
+        border-right: none;
+        border-bottom: 1px solid #a9a9a9;
+    }
+}

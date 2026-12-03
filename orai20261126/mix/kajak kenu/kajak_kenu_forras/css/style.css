@@ -1,0 +1,29 @@
+*{
+    font-family: cursive;
+}
+.navbar img{
+    height:2rem;
+}
+.banner{
+    height: 300px;
+    background-image: url("../img/banner.jpg");
+    background-position: center center;
+    background-size: cover;
+}
+.banner h1{
+    background-color: rgba(0,0,0,0.5);
+}
+.banner h1 i{
+    font-size: 0.8rem;
+}
+caption{
+    caption-side: top;
+    font-size: 150%;
+}
+.card-text{
+    list-style-type: square;
+}
+.card h4{
+    border-bottom: 3px dotted;
+    font-variant: small-caps;
+}

@@ -1,0 +1,163 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Verdana, sans-serif;
+    color: beige;
+    font-size: 10pt;
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    background-image: url("design/teglafal.jpg");
+}
+
+/* Rácsszerkezet */
+main {
+    width: 80%;
+    max-width: 1000px;
+    margin: 18px auto;
+    background-color: #333333;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "header  header"
+        "article aside"
+        "footer  footer";
+    box-shadow: 0 0 25px 5px rgba(255, 255, 255, 0.35);
+}
+
+/* Fejléc */
+header {
+    grid-area: header;
+    background-image: url("design/beer-new_401732638.jpg");
+    background-size: cover;
+    height: 300px;
+    border-bottom: 2px solid #444;
+}
+
+header h1 {
+    font-family: Garamond, "Times New Roman", serif;
+    font-weight: bold;
+    font-size: 32px;
+    letter-spacing: 4px;
+    text-align: left;
+    text-transform: uppercase;
+    padding-top: 30px;
+    padding-left: 30px;
+}
+
+/* Tartalom */
+article {
+    grid-area: article;
+    background-color: black;
+    padding: 20px 10px;
+    border-right: 2px solid #555;
+}
+
+article h2 {
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+article p,
+article li {
+    text-align: justify;
+}
+
+article p {
+    font-size: 10px;
+}
+
+article img {
+    float: left;
+    width: 30%;
+    padding: 5px;
+    margin-right: 20px;
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+article ul {
+    list-style-type: square;
+    overflow: hidden;
+    padding-left: 15px;
+}
+
+/* Navigáció */
+aside {
+    grid-area: aside;
+    padding: 5px 7px;
+}
+
+nav li {
+    list-style-type: none;
+    border: 1px solid white;
+    border-radius: 5px;
+    margin-bottom: 3px;
+}
+
+nav li:hover {
+    background-color: lightgray;
+}
+
+nav a {
+    display: block;
+    padding: 4px 20px;
+    color: red;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* Táblázat */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid white;
+}
+
+th,
+td {
+    border: 1px solid white;
+    padding: 2px 5px;
+    text-align: center;
+}
+
+th {
+    background-color: #333333;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: gray;
+}
+
+/* Lábléc */
+footer {
+    grid-area: footer;
+    background-color: #a8a8a8;
+    text-align: center;
+    font-weight: bold;
+    padding: 13px;
+}
+
+/* Reszponzív: 700px alatt egymás alatt */
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "article"
+            "aside"
+            "footer";
+    }
+
+    article {
+        border-right: none;
+    }
+}
